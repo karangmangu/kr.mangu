@@ -2,11 +2,11 @@
   "villageName": "Kampung Karang Mangu",
   "brandSubtitle": "WEBSITE KAMPUNG",
   "tagline": "Bersama Membangun Kampung, Menjaga Kebersamaan.",
-  "logoImage": "",
+  "logoImage": "https://i.ibb.co.com/k2D6tXNG/1797533632633.jpg",
   "heroImage": "https://i.ibb.co.com/k2D6tXNG/1797533632633.jpg",
   "heroImages": [
-    "",
-    "",
+    "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/public/uploads/1797536808442-slider-1-468491.jpg",
+    "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/public/uploads/1797536826968-slider-2-468480.jpg",
     "",
     "",
     ""
