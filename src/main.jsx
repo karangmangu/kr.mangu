@@ -247,7 +247,7 @@ function App() {
         <div className="hero-copy"><span className="eyebrow">{data.heroEyebrow}</span><h1>{data.villageName}</h1><p>{data.tagline}</p>
           <a className="primary-btn" href="#tentang" onClick={() => document.getElementById("tentang")?.scrollIntoView({ behavior: "smooth" })}>{data.heroButton} <ChevronRight size={17} /></a>
         </div>
-        <div className="hero-art">{data.heroImage ? <img src={data.heroImage} alt="Sampul Kampung" /> : <div className="hero-placeholder"><Landmark size={76} /><span>Karang Mangu</span></div>}</div>
+        <div className="hero-art">{data.heroImage ? <img src={data.heroImage} alt="Sampul Kampung" onError={() => update("heroImage", "")} /> : <div className="hero-placeholder"><Landmark size={76} /><span>Karang Mangu</span></div>}</div>
       </section>
       <section className="welcome section" id="tentang">
         <div><span className="eyebrow">{data.welcomeEyebrow}</span><h2>{data.welcomeTitle}</h2><p>{data.welcome}</p><h3>{data.historyTitle}</h3><p>{data.history}</p></div>
@@ -316,8 +316,8 @@ function App() {
             {field("Tulisan kecil di samping logo", "brandSubtitle")}
             {field("Slogan website", "tagline")}
             <div className="brand-upload-grid">
-              <div><b>Logo website</b>{data.logoImage && <img className="brand-preview" src={data.logoImage} alt="Logo saat ini" />}<label className="upload-btn"><Upload size={16} />{uploading ? "Mengunggah..." : "Upload logo"}<input type="file" accept="image/*" onChange={e => uploadBrandImage(e, "logoImage")} disabled={uploading} /></label></div>
-              <div><b>Sampul utama website</b>{data.heroImage && <img className="cover-preview" src={data.heroImage} alt="Sampul saat ini" />}<label className="upload-btn"><Upload size={16} />{uploading ? "Mengunggah..." : "Upload sampul"}<input type="file" accept="image/*" onChange={e => uploadBrandImage(e, "heroImage")} disabled={uploading} /></label></div>
+              <div><b>Logo website</b>{data.logoImage && <><img className="brand-preview" src={data.logoImage} alt="Logo saat ini" onError={() => update("logoImage", "")} /><button type="button" className="text-btn" onClick={() => update("logoImage", "")}>Hapus logo</button></>}<label className="upload-btn"><Upload size={16} />{uploading ? "Mengunggah..." : "Upload logo"}<input type="file" accept="image/*" onChange={e => uploadBrandImage(e, "logoImage")} disabled={uploading} /></label></div>
+              <div><b>Sampul utama website</b>{data.heroImage && <><img className="cover-preview" src={data.heroImage} alt="Sampul saat ini" onError={() => update("heroImage", "")} /><button type="button" className="text-btn" onClick={() => update("heroImage", "")}>Hapus sampul</button></>}<label className="upload-btn"><Upload size={16} />{uploading ? "Mengunggah..." : "Upload sampul"}<input type="file" accept="image/*" onChange={e => uploadBrandImage(e, "heroImage")} disabled={uploading} /></label></div>
             </div>
             <small className="admin-hint">Format JPG, PNG, WEBP, GIF. Maksimal 2,5 MB per gambar. Setelah upload, tekan Simpan Perubahan.</small>
           </div>}
@@ -391,7 +391,7 @@ function App() {
   return <div className="app">
     <header className="topbar">
       <a className="brand" href="#" onClick={e => { e.preventDefault(); go("home"); }}>
-        <span className="brand-icon">{data.logoImage ? <img src={data.logoImage} alt="Logo" /> : <Landmark size={23} />}</span>
+        <span className="brand-icon">{data.logoImage ? <img src={data.logoImage} alt="Logo" onError={() => update("logoImage", "")} /> : <Landmark size={23} />}</span>
         <span><b>{data.villageName}</b><small>{data.brandSubtitle}</small></span>
       </a>
       <button className="mobile-toggle" onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
@@ -402,7 +402,7 @@ function App() {
     </header>
     <main>{loading ? <div className="loading"><div className="spinner" /><p>Memuat informasi kampung...</p></div> : page === "admin" ? renderAdmin() : publicPage()}</main>
     <footer className="footer"><div className="footer-main">
-      <div className="footer-brand">{data.logoImage ? <img className="footer-logo" src={data.logoImage} alt="Logo" /> : <Landmark size={30} />}<h3>{data.villageName}</h3><p>{data.tagline}</p></div>
+      <div className="footer-brand">{data.logoImage ? <img className="footer-logo" src={data.logoImage} alt="Logo" onError={() => update("logoImage", "")} /> : <Landmark size={30} />}<h3>{data.villageName}</h3><p>{data.tagline}</p></div>
       <div><b>{data.footerNavTitle}</b>{nav.slice(0, 4).map(n => <button key={n[0]} onClick={() => go(n[0])}>{n[1]}</button>)}</div>
       <div><b>{data.footerInfoTitle}</b><p>{data.address || "Karang Mangu, Indonesia"}</p><button onClick={() => go("map")}>Lokasi kampung</button><button onClick={() => setPage("admin")}>Login admin</button></div>
     </div><div className="copyright">© {new Date().getFullYear()} {data.villageName}. {data.footerText}</div></footer>
