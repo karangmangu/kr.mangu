@@ -1,0 +1,50 @@
+/* File ini menggantikan src/style.css lama. Gaya dasar lama dipertahankan melalui isi file sebelumnya. */
+
+/* CMS admin additions */
+.brand-icon img{width:100%;height:100%;object-fit:contain;border-radius:inherit;padding:4px}
+.footer-logo{width:38px;height:38px;object-fit:contain}
+.admin-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;align-items:start}
+.admin-sidebar{position:sticky;top:95px;background:#fff;border:1px solid #e4eae3;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px}
+.admin-sidebar>b{font-size:11px;letter-spacing:1.2px;color:#849187;padding:8px}
+.admin-sidebar button{border:0;background:transparent;text-align:left;padding:11px 10px;border-radius:8px;color:#52645a;font-size:12px;font-weight:700}
+.admin-sidebar button span{display:flex;align-items:center;gap:9px}
+.admin-sidebar button.selected,.admin-sidebar button:hover{background:#eaf3eb;color:#175b3b}
+.admin-workspace{min-width:0}
+.admin-section-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 16px}
+.admin-section-title h2{font:700 25px 'Playfair Display';margin:5px 0}
+.admin-form-card{background:#fff;border:1px solid #e4eae3;border-radius:14px;padding:22px;margin:0 0 16px}
+.admin-form-card h3{font:700 19px 'Playfair Display';margin:0 0 17px;color:#214632}
+.admin-field{display:block;font-size:12px;font-weight:700;color:#405849;margin:0 0 15px}
+.admin-field input,.admin-field textarea{display:block;width:100%;margin-top:7px;border:1px solid #dce5dc;border-radius:8px;background:#fff;padding:11px 12px;color:#263b2d;font:inherit;font-weight:400;font-size:13px}
+.admin-field textarea{resize:vertical;line-height:1.6}
+.brand-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.brand-upload-grid>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border:1px dashed #cbd9cc;border-radius:10px;padding:14px;font-size:13px}
+.brand-preview{width:100px;height:100px;object-fit:contain;background:#f0f5ef;border-radius:10px}
+.cover-preview{width:100%;height:140px;object-fit:cover;border-radius:9px}
+.admin-hint{display:block;color:#829087;font-size:11px;line-height:1.6;margin:10px 0}
+.admin-form-card hr{border:0;border-top:1px solid #e9eee8;margin:20px 0}
+.admin-items-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}
+.admin-items-head h3{margin:0;font-size:17px}
+.admin-content-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #edf0ec}
+.admin-content-item>img,.admin-video-thumb{width:76px;height:64px;object-fit:cover;border-radius:8px;background:#edf4ed;display:grid;place-items:center;flex-shrink:0}
+.admin-content-item>div:nth-child(2),.admin-content-item>div:first-child{min-width:0;flex:1}
+.admin-content-item b{display:block;font-size:13px}
+.admin-content-item small{display:block;color:#829087;font-size:10px;margin-top:4px}
+.admin-content-item p{font-size:11px;color:#6e7c72;margin:5px 0 0}
+.delete-btn{border:0;background:#fff0ed;color:#a74a3e;border-radius:8px;padding:9px;display:grid;place-items:center}
+.facility-editor{display:grid;grid-template-columns:1fr 1.5fr auto;gap:10px;align-items:end;border-top:1px solid #edf0ec;padding-top:12px;margin-top:12px}
+.upload-btn{display:inline-flex;align-items:center;gap:8px;position:relative;background:#e9f2e9;color:#215b3b;border-radius:8px;padding:11px 15px;font-size:12px;font-weight:700;overflow:hidden;cursor:pointer}
+.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+@media(max-width:760px){
+ .admin-layout{grid-template-columns:1fr}
+ .admin-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .admin-sidebar>b{grid-column:1/-1}
+ .admin-sidebar button{padding:10px 8px}
+ .admin-section-title{align-items:flex-start;flex-direction:column}
+ .admin-section-title .primary-btn{margin-top:0}
+ .brand-upload-grid{grid-template-columns:1fr}
+ .facility-editor{grid-template-columns:1fr auto}
+ .facility-editor .admin-field:nth-child(2){grid-column:1/-1;grid-row:2}
+ .facility-editor .delete-btn{grid-column:2;grid-row:1}
+ .admin-form-card{padding:16px}
+}
