@@ -1,0 +1,53 @@
+{
+  "villageName": "Kampung Karang Mangu",
+  "tagline": "Bersama Membangun Kampung, Menjaga Kebersamaan.",
+  "heroImage": "",
+  "welcome": "Selamat datang di website Kampung Karang Mangu. Website ini menjadi pusat informasi, dokumentasi kegiatan, dan transparansi untuk seluruh masyarakat.",
+  "history": "Tambahkan sejarah singkat Kampung Karang Mangu melalui dashboard admin.",
+  "address": "Karang Mangu, Indonesia",
+  "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=108.0%2C-8.0%2C109.0%2C-7.0&layer=mapnik",
+  "mapLink": "https://www.openstreetmap.org/",
+  "announcements": [
+    {
+      "title": "Selamat Datang",
+      "date": "2026-12-17",
+      "body": "Website Kampung Karang Mangu mulai dibangun. Informasi kegiatan akan diperbarui di sini."
+    }
+  ],
+  "gallery": [],
+  "football": {
+    "description": "Dokumentasi dan informasi kegiatan sepak bola Kampung Karang Mangu.",
+    "items": []
+  },
+  "volleyball": {
+    "description": "Dokumentasi dan informasi kegiatan bola voli Kampung Karang Mangu.",
+    "items": []
+  },
+  "halalbihalal": {
+    "description": "Dokumentasi kegiatan halal bihalal warga Kampung Karang Mangu.",
+    "items": []
+  },
+  "finance": {
+    "years": [
+      {
+        "year": 2026,
+        "transactions": []
+      }
+    ],
+    "note": "Laporan keuangan ditampilkan sebagai informasi transparansi. Pastikan data diperiksa sebelum dipublikasikan."
+  },
+  "facilities": [
+    {
+      "name": "Balai Kampung",
+      "description": "Tambahkan alamat atau titik lokasi."
+    },
+    {
+      "name": "Lapangan Sepak Bola",
+      "description": "Tambahkan alamat atau titik lokasi."
+    },
+    {
+      "name": "Lapangan Voli",
+      "description": "Tambahkan alamat atau titik lokasi."
+    }
+  ]
+}
