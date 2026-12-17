@@ -315,11 +315,30 @@ function App() {
             {field("Nama kampung / nama website", "villageName")}
             {field("Tulisan kecil di samping logo", "brandSubtitle")}
             {field("Slogan website", "tagline")}
-            <div className="brand-upload-grid">
-              <div><b>Logo website</b>{data.logoImage && <img className="brand-preview" src={data.logoImage} alt="Logo saat ini" />}<label className="upload-btn"><Upload size={16} />{uploading ? "Mengunggah..." : "Upload logo"}<input type="file" accept="image/*" onChange={e => uploadBrandImage(e, "logoImage")} disabled={uploading} /></label></div>
-              <div><b>Sampul utama website</b>{data.heroImage && <img className="cover-preview" src={data.heroImage} alt="Sampul saat ini" />}<label className="upload-btn"><Upload size={16} />{uploading ? "Mengunggah..." : "Upload sampul"}<input type="file" accept="image/*" onChange={e => uploadBrandImage(e, "heroImage")} disabled={uploading} /></label></div>
+            <div className="brand-upload-grid brand-url-grid">
+              <div className="brand-url-field">
+                <b>Logo website</b>
+                <small className="admin-hint">Tempel URL langsung gambar logo. Contoh format: https://situs.com/logo.png</small>
+                <input className="image-url-input" type="url" inputMode="url" placeholder="https://.../logo.png" value={data.logoImage || ""} onChange={e => update("logoImage", e.target.value.trim())} />
+                {data.logoImage && <img className="brand-preview" src={data.logoImage} alt="Preview logo" onError={e => { e.currentTarget.style.display = "none"; }} onLoad={e => { e.currentTarget.style.display = "block"; }} />}
+              </div>
+              <div className="brand-url-field">
+                <b>Sampul utama website</b>
+                <small className="admin-hint">Tempel URL langsung gambar sampul. Disarankan gambar landscape / horizontal.</small>
+                <input className="image-url-input" type="url" inputMode="url" placeholder="https://.../sampul.jpg" value={data.heroImage || ""} onChange={e => update("heroImage", e.target.value.trim())} />
+                {data.heroImage && <img className="cover-preview" src={data.heroImage} alt="Preview sampul" onError={e => { e.currentTarget.style.display = "none"; }} onLoad={e => { e.currentTarget.style.display = "block"; }} />}
+              </div>
             </div>
-            <small className="admin-hint">Format JPG, PNG, WEBP, GIF. Maksimal 2,5 MB per gambar. Setelah upload, tekan Simpan Perubahan.</small>
+            <div className="image-url-guide">
+              <b>📌 Cara mendapatkan URL gambar</b>
+              <ol>
+                <li>Buka <a href="https://postimages.org/" target="_blank" rel="noreferrer">Postimages.org</a> lalu pilih foto dari HP.</li>
+                <li>Setelah upload, salin tautan <b>Direct Link</b> (bukan link halaman album).</li>
+                <li>Tempel tautan ke kolom Logo atau Sampul di atas.</li>
+                <li>Pastikan preview gambar muncul, lalu tekan <b>Simpan Perubahan</b>.</li>
+              </ol>
+              <small>Gunakan URL gambar publik yang diawali https:// dan dapat dibuka tanpa login. Jika preview tidak muncul, periksa kembali Direct Link.</small>
+            </div>
           </div>}
 
           {adminSection === "home" && <div className="admin-form-card">
