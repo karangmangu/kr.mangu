@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Home, Images, Trophy, Volleyball, Users, MapPin, Menu, X,
+  Home, Images, Trophy, Users, MapPin, Menu, X,
   Shield, LogOut, Save, Upload, Plus, Trash2, ExternalLink, Map,
   CalendarDays, ArrowUpRight, Landmark, ChevronRight, AlertCircle,
   Settings, Image as ImageIcon, Type, Megaphone
@@ -32,9 +32,7 @@ const defaults = {
   newsTitle: "Pengumuman & Kegiatan",
   galleryTitle: "Galeri Kampung",
   galleryDescription: "Foto dan video kegiatan masyarakat Kampung Karang Mangu.",
-  footballTitle: "Sepak Bola",
-  volleyballTitle: "Bola Voli",
-  halalTitle: "Halal Bihalal",
+  footballTitle: "Olahraga",
   mapTitle: "Peta Kampung Karang Mangu",
   mapDescription: "Temukan lokasi kampung dan fasilitas umum.",
   address: "Karang Mangu, Indonesia",
@@ -45,21 +43,17 @@ const defaults = {
   footerText: "Dibuat untuk masyarakat.",
   announcements: [],
   gallery: [],
-  football: { description: "Dokumentasi dan informasi kegiatan sepak bola Kampung Karang Mangu.", items: [] },
-  volleyball: { description: "Dokumentasi dan informasi kegiatan bola voli Kampung Karang Mangu.", items: [] },
-  halalbihalal: { description: "Dokumentasi kegiatan halal bihalal warga Kampung Karang Mangu.", items: [] },
+  football: { description: "Dokumentasi dan informasi kegiatan olahraga Kampung Karang Mangu.", items: [] },
   facilities: []
 };
 
 const nav = [
   ["home", "Beranda", Home],
   ["gallery", "Galeri", Images],
-  ["football", "Sepak Bola", Trophy],
-  ["volleyball", "Bola Voli", Volleyball],
-  ["halalbihalal", "Halal Bihalal", Users],
+  ["football", "Olahraga", Trophy],
   ["map", "Maps Kampung", MapPin]
 ];
-const mediaSections = ["gallery", "football", "volleyball", "halalbihalal"];
+const mediaSections = ["gallery", "football"];
 const money = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n) || 0);
 
 function App() {
@@ -205,7 +199,7 @@ function App() {
   }
 
   function sectionLabel(key) {
-    return ({ identity: "Identitas & Tulisan", home: "Beranda & Slider", announcements: "Pengumuman", gallery: "Galeri Umum", football: "Sepak Bola", volleyball: "Bola Voli", halalbihalal: "Halal Bihalal", map: "Maps & Fasilitas" })[key] || key;
+    return ({ identity: "Identitas & Tulisan", home: "Beranda & Slider", announcements: "Pengumuman", gallery: "Galeri Umum", football: "Olahraga", map: "Maps & Fasilitas" })[key] || key;
   }
   function itemsFor(key = adminSection) {
     if (key === "gallery") return data.gallery || [];
@@ -305,9 +299,9 @@ function App() {
   function publicPage() {
     if (page === "home") return publicHome();
     if (page === "gallery") return <section className="section page-section">{heading("DOKUMENTASI", data.galleryTitle, data.galleryDescription)}<div className="media-grid">{(data.gallery || []).map((item, i, items) => mediaCard(item, i, items))}</div>{!data.gallery?.length && empty()}</section>;
-    if (["football", "volleyball", "halalbihalal"].includes(page)) {
-      const title = page === "football" ? data.footballTitle : page === "volleyball" ? data.volleyballTitle : data.halalTitle;
-      const section = data[page] || {};
+    if (page === "football") {
+      const title = data.footballTitle || "Olahraga";
+      const section = data.football || {};
       return <section className="section page-section">{heading("KEGIATAN KAMPUNG", title, section.description || "")}<div className="media-grid">{(section.items || []).map((item, i, items) => mediaCard(item, i, items))}</div>{!section.items?.length && empty()}</section>;
     }
     return <section className="section page-section">{heading("LOKASI", data.mapTitle, data.mapDescription)}<div className="map-frame">{data.mapEmbed ? <iframe title="Peta Kampung" src={data.mapEmbed} loading="lazy" /> : <div className="map-empty"><Map size={40} /><p>Alamat peta belum diatur oleh admin.</p></div>}</div>{data.mapLink && <a className="primary-btn map-link" href={data.mapLink} target="_blank" rel="noreferrer">Buka petunjuk arah <ExternalLink size={16} /></a>}<h3 className="facility-title">Fasilitas Kampung</h3><div className="facility-grid">{(data.facilities || []).map((f, i) => <div className="facility" key={i}><MapPin /><b>{f.name}</b><p>{f.description}</p></div>)}</div></section>;
@@ -320,9 +314,7 @@ function App() {
     ["identity", "Identitas & Tulisan", Settings],
     ["home", "Beranda", Home],
     ["announcements", "Pengumuman", Megaphone],
-    ["football", "Sepak Bola", Trophy],
-    ["volleyball", "Bola Voli", Volleyball],
-    ["halalbihalal", "Halal Bihalal", Users],
+    ["football", "Olahraga", Trophy],
     ["gallery", "Galeri Umum", Images],
       ["map", "Maps & Fasilitas", MapPin]
   ];
