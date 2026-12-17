@@ -59,3 +59,24 @@
 .image-url-guide ol{margin:8px 0 8px 20px;padding:0}
 .image-url-guide a{color:var(--primary,#2563eb);text-decoration:underline}
 .brand-url-field .admin-hint{display:block;margin:0}
+
+/* Homepage slider, resident count, and photo zoom */
+.hero-art{overflow:hidden;isolation:isolate}
+.hero-image-button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in;z-index:0}
+.hero-image-button img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.hero-image-button:hover img{transform:scale(1.035)}
+.hero-art:before{pointer-events:none;background:linear-gradient(90deg,#15583a 0%,#15583a22 45%,transparent 75%);z-index:1}
+.slide-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid #ffffff88;border-radius:50%;background:#10291c99;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.slide-arrow.prev{left:14px}.slide-arrow.next{right:14px}
+.slide-dots{position:absolute;z-index:3;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.slide-dots button{width:9px;height:9px;padding:0;border:0;border-radius:20px;background:#ffffffa8;cursor:pointer}
+.slide-dots button.active{width:24px;background:#16a34a}
+.population-card{position:absolute;z-index:4;right:22px;bottom:22px;min-width:145px;padding:17px 20px;border-radius:16px;background:#ffffffed;color:#175b37;box-shadow:0 12px 30px #0002;display:flex;align-items:center;flex-direction:column;gap:4px;text-align:center}
+.population-card small{font-size:12px;font-weight:700;color:#314b3a}.population-card strong{font-size:27px;line-height:1.2;color:#17683c}.population-card span{font-size:11px;color:#65796b}
+.lightbox{position:fixed;inset:0;z-index:1000;background:#000e;display:flex;align-items:center;justify-content:center;padding:25px;cursor:zoom-out}
+.lightbox img{max-width:min(1100px,96vw);max-height:88vh;object-fit:contain;border-radius:10px;box-shadow:0 15px 60px #0008;cursor:default}
+.lightbox-close{position:absolute;top:15px;right:20px;border:0;background:#ffffff22;color:#fff;font-size:36px;width:48px;height:48px;border-radius:50%;cursor:pointer}
+@media(max-width:800px){.population-card{right:12px;bottom:12px;min-width:110px;padding:10px 13px}.population-card svg{width:25px;height:25px}.population-card strong{font-size:21px}.slide-arrow{width:32px;height:32px}.hero-image-button img{object-position:center}}
+.slider-admin-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin:14px 0;padding:12px;border:1px solid #e5ece4;border-radius:12px;background:#fbfdfb}
+.slider-admin-field .admin-field{margin:0}.slider-admin-preview{grid-column:1/-1;width:100%;max-height:150px;object-fit:cover;border-radius:8px}
+@media(max-width:520px){.slider-admin-field{grid-template-columns:1fr}.slider-admin-field .upload-btn{justify-self:start}}
