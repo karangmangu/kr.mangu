@@ -1,9 +1,9 @@
 {
-  "villageName": "Karang Mangu",
-  "brandSubtitle": "kampungku",
+  "villageName": "Kampung Karang Mangu",
+  "brandSubtitle": "WEBSITE KAMPUNG",
   "tagline": "Bersama Membangun Kampung, Menjaga Kebersamaan.",
-  "logoImage": "https://i.ibb.co.com/tTyf3nJS/logo.jpg",
-  "heroImage": "https://i.ibb.co.com/k2D6tXNG/1797533632633.jpg",
+  "logoImage": "",
+  "heroImage": "",
   "heroEyebrow": "WEBSITE RESMI KAMPUNG",
   "heroButton": "Kenali Kampung",
   "welcomeEyebrow": "SAMBUTAN",
@@ -39,7 +39,15 @@
       "body": "Website Kampung Karang Mangu mulai dibangun. Informasi kegiatan akan diperbarui di sini."
     }
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "type": "image",
+      "title": "468491",
+      "date": "2026-12-17",
+      "description": "",
+      "url": "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/uploads/1797533819980-gallery-468491.jpg"
+    }
+  ],
   "football": {
     "description": "Dokumentasi dan informasi kegiatan sepak bola Kampung Karang Mangu.",
     "items": []
