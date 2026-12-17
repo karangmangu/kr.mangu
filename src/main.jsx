@@ -9,7 +9,6 @@ import {
 import "./style.css";
 import "./style-cms-additions.css";
 
-
 const defaults = {
   villageName: "Kampung Karang Mangu",
   brandSubtitle: "WEBSITE KAMPUNG",
