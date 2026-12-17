@@ -1,8 +1,12 @@
 {
   "villageName": "Kampung Karang Mangu",
   "tagline": "Bersama Membangun Kampung, Menjaga Kebersamaan.",
+  "heroImage": "",
   "welcome": "Selamat datang di website Kampung Karang Mangu. Website ini menjadi pusat informasi, dokumentasi kegiatan, dan transparansi untuk seluruh masyarakat.",
   "history": "Tambahkan sejarah singkat Kampung Karang Mangu melalui dashboard admin.",
+  "address": "Karang Mangu, Indonesia",
+  "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=108.0%2C-8.0%2C109.0%2C-7.0&layer=mapnik",
+  "mapLink": "https://www.openstreetmap.org/",
   "announcements": [
     {
       "title": "Selamat Datang",
@@ -45,9 +49,5 @@
       "name": "Lapangan Voli",
       "description": "Tambahkan alamat atau titik lokasi."
     }
-  ],
-  "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=108.0%2C-8.0%2C109.0%2C-7.0&layer=mapnik",
-  "mapLink": "https://www.openstreetmap.org/",
-  "heroImage": "",
-  "address": "Karang Mangu, Indonesia"
+  ]
 }
