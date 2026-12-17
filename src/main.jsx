@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Home, Images, Trophy, Volleyball, Users, Wallet, MapPin, Menu, X,
+  Home, Images, Trophy, Volleyball, Users, MapPin, Menu, X,
   Shield, LogOut, Save, Upload, Plus, Trash2, ExternalLink, Map,
   CalendarDays, ArrowUpRight, Landmark, ChevronRight, AlertCircle,
   Settings, Image as ImageIcon, Type, Megaphone
@@ -15,6 +15,8 @@ const defaults = {
   tagline: "Bersama Membangun Kampung, Menjaga Kebersamaan.",
   logoImage: "",
   heroImage: "",
+  heroImages: ["", "", "", "", ""],
+  population: "",
   heroEyebrow: "WEBSITE RESMI KAMPUNG",
   heroButton: "Kenali Kampung",
   welcomeEyebrow: "SAMBUTAN",
@@ -33,8 +35,6 @@ const defaults = {
   footballTitle: "Sepak Bola",
   volleyballTitle: "Bola Voli",
   halalTitle: "Halal Bihalal",
-  financeTitle: "Laporan Keuangan Tahunan",
-  financeDescription: "Ringkasan pemasukan dan pengeluaran kampung.",
   mapTitle: "Peta Kampung Karang Mangu",
   mapDescription: "Temukan lokasi kampung dan fasilitas umum.",
   address: "Karang Mangu, Indonesia",
@@ -48,7 +48,6 @@ const defaults = {
   football: { description: "Dokumentasi dan informasi kegiatan sepak bola Kampung Karang Mangu.", items: [] },
   volleyball: { description: "Dokumentasi dan informasi kegiatan bola voli Kampung Karang Mangu.", items: [] },
   halalbihalal: { description: "Dokumentasi kegiatan halal bihalal warga Kampung Karang Mangu.", items: [] },
-  finance: { years: [], note: "Laporan keuangan ditampilkan sebagai informasi transparansi." },
   facilities: []
 };
 
@@ -58,7 +57,6 @@ const nav = [
   ["football", "Sepak Bola", Trophy],
   ["volleyball", "Bola Voli", Volleyball],
   ["halalbihalal", "Halal Bihalal", Users],
-  ["finance", "Keuangan", Wallet],
   ["map", "Maps Kampung", MapPin]
 ];
 const mediaSections = ["gallery", "football", "volleyball", "halalbihalal"];
@@ -80,6 +78,8 @@ function App() {
   const [mediaDate, setMediaDate] = useState(new Date().toISOString().slice(0, 10));
   const [mediaDescription, setMediaDescription] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
+  const [lightbox, setLightbox] = useState("");
+  const [slideIndex, setSlideIndex] = useState(0);
   const [announcement, setAnnouncement] = useState({ title: "", date: new Date().toISOString().slice(0, 10), body: "" });
 
   async function load() {
@@ -96,6 +96,8 @@ function App() {
     }
   }
   useEffect(() => { load(); }, []);
+  const sliderImages = (data.heroImages || []).filter(Boolean).slice(0, 5);
+  useEffect(() => { if (sliderImages.length < 2) return; const timer = setInterval(() => setSlideIndex(i => (i + 1) % sliderImages.length), 4500); return () => clearInterval(timer); }, [sliderImages.length]);
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(""), 5500);
@@ -173,6 +175,18 @@ function App() {
     finally { setUploading(false); e.target.value = ""; }
   }
 
+  async function uploadSliderImage(e, index) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await uploadFile(file, "slider-" + (index + 1));
+      update("heroImages", Array.from({ length: 5 }, (_, n) => n === index ? url : ((data.heroImages || [])[n] || "")));
+      setNotice("Foto slider " + (index + 1) + " berhasil diunggah. Tekan Simpan Perubahan.");
+    } catch (err) { setNotice(err.message); }
+    finally { setUploading(false); e.target.value = ""; }
+  }
+
   async function uploadMedia(e) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -189,7 +203,7 @@ function App() {
   }
 
   function sectionLabel(key) {
-    return ({ identity: "Identitas & Tulisan", home: "Tulisan Beranda", announcements: "Pengumuman", gallery: "Galeri Umum", football: "Sepak Bola", volleyball: "Bola Voli", halalbihalal: "Halal Bihalal", finance: "Keuangan", map: "Maps & Fasilitas" })[key] || key;
+    return ({ identity: "Identitas & Tulisan", home: "Beranda & Slider", announcements: "Pengumuman", gallery: "Galeri Umum", football: "Sepak Bola", volleyball: "Bola Voli", halalbihalal: "Halal Bihalal", map: "Maps & Fasilitas" })[key] || key;
   }
   function itemsFor(key = adminSection) {
     if (key === "gallery") return data.gallery || [];
@@ -221,14 +235,7 @@ function App() {
   }
   function go(p) { setPage(p); setMobile(false); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-  const years = data.finance?.years || [];
-  const [selectedYear, setSelectedYear] = useState("");
-  const financeYear = years.find(y => String(y.year) === String(selectedYear)) || years[0];
-  const totals = useMemo(() => (financeYear?.transactions || []).reduce((a, t) => {
-    if (t.type === "income") a.in += Number(t.amount) || 0;
-    else a.out += Number(t.amount) || 0;
-    return a;
-  }, { in: 0, out: 0 }), [financeYear]);
+
 
   function mediaCard(item, i) {
     return <article className="media-card" key={i}>
@@ -247,7 +254,15 @@ function App() {
         <div className="hero-copy"><span className="eyebrow">{data.heroEyebrow}</span><h1>{data.villageName}</h1><p>{data.tagline}</p>
           <a className="primary-btn" href="#tentang" onClick={() => document.getElementById("tentang")?.scrollIntoView({ behavior: "smooth" })}>{data.heroButton} <ChevronRight size={17} /></a>
         </div>
-        <div className="hero-art">{data.heroImage ? <img src={data.heroImage} alt="Sampul Kampung" /> : <div className="hero-placeholder"><Landmark size={76} /><span>Karang Mangu</span></div>}</div>
+        <div className="hero-art">
+          {(sliderImages.length ? sliderImages : (data.heroImage ? [data.heroImage] : [])).length ? <>
+            <button className="hero-image-button" onClick={() => setLightbox((sliderImages.length ? sliderImages : [data.heroImage])[slideIndex % (sliderImages.length || 1)])} aria-label="Perbesar foto sampul">
+              <img src={(sliderImages.length ? sliderImages : [data.heroImage])[slideIndex % (sliderImages.length || 1)]} alt="Foto sampul Kampung Karang Mangu" />
+            </button>
+            {sliderImages.length > 1 && <><button className="slide-arrow prev" onClick={() => setSlideIndex(i => (i - 1 + sliderImages.length) % sliderImages.length)} aria-label="Foto sebelumnya">‹</button><button className="slide-arrow next" onClick={() => setSlideIndex(i => (i + 1) % sliderImages.length)} aria-label="Foto berikutnya">›</button><div className="slide-dots">{sliderImages.map((_, i) => <button key={i} className={i === slideIndex ? "active" : ""} onClick={() => setSlideIndex(i)} aria-label={`Foto ${i + 1}`} />)}</div></>}
+          </> : <div className="hero-placeholder"><Landmark size={76} /><span>Karang Mangu</span></div>}
+          <div className="population-card"><Users size={35} /><small>Jumlah Penduduk</small><strong>{data.population ? Number(data.population).toLocaleString("id-ID") : "Belum diisi"}</strong><span>Jiwa</span></div>
+        </div>
       </section>
       <section className="welcome section" id="tentang">
         <div><span className="eyebrow">{data.welcomeEyebrow}</span><h2>{data.welcomeTitle}</h2><p>{data.welcome}</p><h3>{data.historyTitle}</h3><p>{data.history}</p></div>
@@ -270,11 +285,6 @@ function App() {
       const section = data[page] || {};
       return <section className="section page-section">{heading("KEGIATAN KAMPUNG", title, section.description || "")}<div className="media-grid">{(section.items || []).map(mediaCard)}</div>{!section.items?.length && empty()}</section>;
     }
-    if (page === "finance") return <section className="section page-section">{heading("TRANSPARANSI", data.financeTitle, data.finance?.note || data.financeDescription)}{years.length ? <>
-      <div className="year-select"><label>Pilih tahun</label><select value={selectedYear || years[0]?.year} onChange={e => setSelectedYear(e.target.value)}>{years.map(y => <option key={y.year} value={y.year}>{y.year}</option>)}</select></div>
-      <div className="finance-cards"><div><small>Total Pemasukan</small><strong>{money(totals.in)}</strong></div><div><small>Total Pengeluaran</small><strong>{money(totals.out)}</strong></div><div><small>Saldo Akhir</small><strong>{money(totals.in - totals.out)}</strong></div></div>
-      <div className="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th></tr></thead><tbody>{(financeYear?.transactions || []).map((t, i) => <tr key={i}><td>{t.date || "-"}</td><td>{t.description || "-"}</td><td>{t.type === "income" ? "Pemasukan" : "Pengeluaran"}</td><td>{money(t.amount)}</td></tr>)}</tbody></table></div>
-    </> : empty("Laporan keuangan belum tersedia.")}</section>;
     return <section className="section page-section">{heading("LOKASI", data.mapTitle, data.mapDescription)}<div className="map-frame">{data.mapEmbed ? <iframe title="Peta Kampung" src={data.mapEmbed} loading="lazy" /> : <div className="map-empty"><Map size={40} /><p>Alamat peta belum diatur oleh admin.</p></div>}</div>{data.mapLink && <a className="primary-btn map-link" href={data.mapLink} target="_blank" rel="noreferrer">Buka petunjuk arah <ExternalLink size={16} /></a>}<h3 className="facility-title">Fasilitas Kampung</h3><div className="facility-grid">{(data.facilities || []).map((f, i) => <div className="facility" key={i}><MapPin /><b>{f.name}</b><p>{f.description}</p></div>)}</div></section>;
   }
 
@@ -289,8 +299,7 @@ function App() {
     ["volleyball", "Bola Voli", Volleyball],
     ["halalbihalal", "Halal Bihalal", Users],
     ["gallery", "Galeri Umum", Images],
-    ["finance", "Keuangan", Wallet],
-    ["map", "Maps & Fasilitas", MapPin]
+      ["map", "Maps & Fasilitas", MapPin]
   ];
 
   function renderAdmin() {
@@ -342,7 +351,11 @@ function App() {
           </div>}
 
           {adminSection === "home" && <div className="admin-form-card">
-            <h3>Atur semua tulisan halaman beranda</h3>
+            <h3>Atur halaman beranda</h3>
+            <label className="admin-field">Jumlah penduduk<input type="number" min="0" value={data.population || ""} onChange={e => update("population", e.target.value)} placeholder="Isi jumlah penduduk" /></label>
+            <h3>Foto slider sampul (maksimal 5 foto)</h3>
+            <p className="admin-hint">Masukkan URL gambar langsung. Foto akan bergeser otomatis dan bisa diklik untuk diperbesar.</p>
+            {[0,1,2,3,4].map(i => <div className="slider-admin-field" key={i}><label className="admin-field">Foto {i + 1} — URL gambar<input type="url" value={(data.heroImages || [])[i] || ""} placeholder="https://.../foto.jpg" onChange={e => update("heroImages", Array.from({length:5}, (_, n) => n === i ? e.target.value.trim() : ((data.heroImages || [])[n] || "")))} /></label><label className="upload-btn"><Upload size={15} />{uploading ? "Mengunggah..." : "Upload dari HP"}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={uploading} onChange={e => uploadSliderImage(e, i)} /></label>{(data.heroImages || [])[i] && <img className="slider-admin-preview" src={data.heroImages[i]} alt={`Preview foto ${i + 1}`} />}</div>)}
             {field("Tulisan kecil di atas judul sampul", "heroEyebrow")}
             {field("Tulisan tombol sampul", "heroButton")}
             {field("Label sambutan", "welcomeEyebrow")}
@@ -384,13 +397,6 @@ function App() {
             {itemsFor().map((item, i) => <article className="admin-content-item" key={i}>{item.type === "video" ? <div className="admin-video-thumb"><Images /></div> : <img src={item.url} alt={item.title || "Konten"} />}<div><b>{item.title || "Tanpa judul"}</b><small>{item.date || "-"} · {item.type === "video" ? "Video" : "Foto"}</small><p>{item.description || ""}</p></div><button className="delete-btn" onClick={() => deleteItem(i)}><Trash2 size={17} /></button></article>)}
           </div>}
 
-          {adminSection === "finance" && <div className="admin-form-card">
-            <h3>Tulisan halaman keuangan</h3>
-            {field("Judul halaman", "financeTitle")}
-            {field("Deskripsi halaman", "financeDescription", true)}
-            <label className="admin-field">Catatan laporan<textarea rows={3} value={data.finance?.note || ""} onChange={e => updateNested("finance", "note", e.target.value)} /></label>
-            <p className="admin-hint">Data transaksi dan tahun yang sudah ada tetap dipertahankan. Untuk saat ini pengelolaan transaksi rinci masih berada pada data keuangan yang sudah tersimpan.</p>
-          </div>}
 
           {adminSection === "map" && <div className="admin-form-card">
             <h3>Pengaturan peta dan fasilitas</h3>
@@ -425,6 +431,7 @@ function App() {
       <div><b>{data.footerNavTitle}</b>{nav.slice(0, 4).map(n => <button key={n[0]} onClick={() => go(n[0])}>{n[1]}</button>)}</div>
       <div><b>{data.footerInfoTitle}</b><p>{data.address || "Karang Mangu, Indonesia"}</p><button onClick={() => go("map")}>Lokasi kampung</button><button onClick={() => setPage("admin")}>Login admin</button></div>
     </div><div className="copyright">© {new Date().getFullYear()} {data.villageName}. {data.footerText}</div></footer>
+    {lightbox && <div className="lightbox" onClick={() => setLightbox("")}><button className="lightbox-close" onClick={() => setLightbox("")}>×</button><img src={lightbox} alt="Foto sampul diperbesar" onClick={e => e.stopPropagation()} /></div>}
     {notice && <div className="toast">{notice}<button onClick={() => setNotice("")}><X size={15} /></button></div>}
   </div>;
 }
