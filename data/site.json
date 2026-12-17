@@ -1,12 +1,41 @@
 {
   "villageName": "Kampung Karang Mangu",
+  "brandSubtitle": "WEBSITE KAMPUNG",
   "tagline": "Bersama Membangun Kampung, Menjaga Kebersamaan.",
+  "logoImage": "",
   "heroImage": "",
+  "heroImages": [
+    "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/public/uploads/1797539302605-slider-1-468491.jpg",
+    "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/public/uploads/1797539311776-slider-2-468513.jpg",
+    "",
+    "",
+    ""
+  ],
+  "population": "45000",
+  "heroEyebrow": "WEBSITE RESMI KAMPUNG",
+  "heroButton": "Kenali Kampung",
+  "welcomeEyebrow": "SAMBUTAN",
+  "welcomeTitle": "Salam hangat dari Kampung Karang Mangu",
   "welcome": "Selamat datang di website Kampung Karang Mangu. Website ini menjadi pusat informasi, dokumentasi kegiatan, dan transparansi untuk seluruh masyarakat.",
+  "historyTitle": "Sejarah Kampung",
   "history": "Tambahkan sejarah singkat Kampung Karang Mangu melalui dashboard admin.",
+  "mottoTitle": "Guyub Rukun",
+  "mottoSubtitle": "Untuk Karang Mangu",
+  "exploreEyebrow": "JELAJAHI",
+  "exploreTitle": "Informasi Kampung",
+  "newsEyebrow": "KABAR TERBARU",
+  "newsTitle": "Pengumuman & Kegiatan",
+  "galleryTitle": "Galeri Kampung",
+  "galleryDescription": "Foto dan video kegiatan masyarakat Kampung Karang Mangu.",
+  "footballTitle": "Olahraga",
+  "mapTitle": "Peta Kampung Karang Mangu",
+  "mapDescription": "Temukan lokasi kampung dan fasilitas umum.",
   "address": "Karang Mangu, Indonesia",
   "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=108.0%2C-8.0%2C109.0%2C-7.0&layer=mapnik",
   "mapLink": "https://www.openstreetmap.org/",
+  "footerNavTitle": "Navigasi",
+  "footerInfoTitle": "Informasi",
+  "footerText": "Dibuat untuk masyarakat.",
   "announcements": [
     {
       "title": "Selamat Datang",
@@ -32,13 +61,5 @@
       "name": "Lapangan Voli",
       "description": "Tambahkan alamat atau titik lokasi."
     }
-  ],
-  "heroImages": [
-    "",
-    "",
-    "",
-    "",
-    ""
-  ],
-  "population": ""
+  ]
 }
