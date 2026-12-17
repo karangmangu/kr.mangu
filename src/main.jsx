@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Home, Images, Trophy, Volleyball, Users, MapPin, Menu, X,
@@ -79,6 +79,8 @@ function App() {
   const [mediaDescription, setMediaDescription] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
   const [lightbox, setLightbox] = useState("");
+  const [photoViewer, setPhotoViewer] = useState(null);
+  const touchStartX = useRef(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [announcement, setAnnouncement] = useState({ title: "", date: new Date().toISOString().slice(0, 10), body: "" });
 
@@ -237,9 +239,32 @@ function App() {
 
 
 
-  function mediaCard(item, i) {
+  function openPhotoViewer(items, index) {
+    const photos = (items || []).filter(item => item.type !== "video" && item.url);
+    const selected = items[index];
+    if (!selected || selected.type === "video") return;
+    const photoIndex = photos.findIndex(item => item.url === selected.url);
+    setPhotoViewer({ photos, index: Math.max(0, photoIndex) });
+  }
+  function movePhoto(direction) {
+    setPhotoViewer(current => {
+      if (!current || current.photos.length < 2) return current;
+      return { ...current, index: (current.index + direction + current.photos.length) % current.photos.length };
+    });
+  }
+  useEffect(() => {
+    if (!photoViewer) return;
+    const onKey = e => {
+      if (e.key === "Escape") setPhotoViewer(null);
+      if (e.key === "ArrowRight") movePhoto(1);
+      if (e.key === "ArrowLeft") movePhoto(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [photoViewer]);
+  function mediaCard(item, i, items) {
     return <article className="media-card" key={i}>
-      {item.type === "video" ? <div className="video-box">{item.embed ? <iframe src={item.embed} title={item.title || "Video"} allowFullScreen /> : <a href={item.url} target="_blank" rel="noreferrer">Tonton video <ExternalLink size={16} /></a>}</div> : <img src={item.url} alt={item.title || "Dokumentasi kampung"} loading="lazy" />}
+      {item.type === "video" ? <div className="video-box">{item.embed ? <iframe src={item.embed} title={item.title || "Video"} allowFullScreen /> : <a href={item.url} target="_blank" rel="noreferrer">Tonton video <ExternalLink size={16} /></a>}</div> : <button type="button" className="gallery-photo-button" onClick={() => openPhotoViewer(items, i)} aria-label={`Buka foto ${item.title || i + 1}`}><img src={item.url} alt={item.title || "Dokumentasi kampung"} loading="lazy" /></button>}
       <div className="media-caption"><b>{item.title || "Dokumentasi kegiatan"}</b><small>{item.date || ""}</small>{item.description && <p>{item.description}</p>}</div>
     </article>;
   }
@@ -261,7 +286,7 @@ function App() {
             </button>
             {sliderImages.length > 1 && <><button className="slide-arrow prev" onClick={() => setSlideIndex(i => (i - 1 + sliderImages.length) % sliderImages.length)} aria-label="Foto sebelumnya">‹</button><button className="slide-arrow next" onClick={() => setSlideIndex(i => (i + 1) % sliderImages.length)} aria-label="Foto berikutnya">›</button><div className="slide-dots">{sliderImages.map((_, i) => <button key={i} className={i === slideIndex ? "active" : ""} onClick={() => setSlideIndex(i)} aria-label={`Foto ${i + 1}`} />)}</div></>}
           </> : <div className="hero-placeholder"><Landmark size={76} /><span>Karang Mangu</span></div>}
-          <div className="population-card"><Users size={35} /><small>Jumlah Penduduk</small><strong>{data.population ? Number(data.population).toLocaleString("id-ID") : "Belum diisi"}</strong><span>Jiwa</span></div>
+          
         </div>
       </section>
       <section className="welcome section" id="tentang">
@@ -269,7 +294,7 @@ function App() {
         <div className="welcome-mark"><Landmark size={60} /><strong>{data.mottoTitle}</strong><span>{data.mottoSubtitle}</span></div>
       </section>
       <section className="section"><div className="section-head"><div><span className="eyebrow">{data.exploreEyebrow}</span><h2>{data.exploreTitle}</h2></div></div>
-        <div className="quick-grid">{nav.slice(1).map(([id, label, Icon]) => <button className="quick-card" key={id} onClick={() => go(id)}><span><Icon size={23} /></span><b>{label}</b><ArrowUpRight size={17} /></button>)}</div>
+        <div className="village-population-info"><Users size={27} /><div><small>JUMLAH PENDUDUK</small><strong>{data.population ? Number(data.population).toLocaleString("id-ID") : "Belum diisi"}</strong><span>Jiwa</span></div></div><div className="quick-grid">{nav.slice(1).map(([id, label, Icon]) => <button className="quick-card" key={id} onClick={() => go(id)}><span><Icon size={23} /></span><b>{label}</b><ArrowUpRight size={17} /></button>)}</div>
       </section>
       <section className="section latest"><div className="section-head"><div><span className="eyebrow">{data.newsEyebrow}</span><h2>{data.newsTitle}</h2></div></div>
         {data.announcements?.length ? <div className="announcement-grid">{data.announcements.slice(0, 3).map((a, i) => <article className="announcement" key={i}><CalendarDays size={20} /><small>{a.date || ""}</small><h3>{a.title}</h3><p>{a.body}</p></article>)}</div> : empty("Belum ada pengumuman.")}
@@ -279,11 +304,11 @@ function App() {
 
   function publicPage() {
     if (page === "home") return publicHome();
-    if (page === "gallery") return <section className="section page-section">{heading("DOKUMENTASI", data.galleryTitle, data.galleryDescription)}<div className="media-grid">{(data.gallery || []).map(mediaCard)}</div>{!data.gallery?.length && empty()}</section>;
+    if (page === "gallery") return <section className="section page-section">{heading("DOKUMENTASI", data.galleryTitle, data.galleryDescription)}<div className="media-grid">{(data.gallery || []).map((item, i, items) => mediaCard(item, i, items))}</div>{!data.gallery?.length && empty()}</section>;
     if (["football", "volleyball", "halalbihalal"].includes(page)) {
       const title = page === "football" ? data.footballTitle : page === "volleyball" ? data.volleyballTitle : data.halalTitle;
       const section = data[page] || {};
-      return <section className="section page-section">{heading("KEGIATAN KAMPUNG", title, section.description || "")}<div className="media-grid">{(section.items || []).map(mediaCard)}</div>{!section.items?.length && empty()}</section>;
+      return <section className="section page-section">{heading("KEGIATAN KAMPUNG", title, section.description || "")}<div className="media-grid">{(section.items || []).map((item, i, items) => mediaCard(item, i, items))}</div>{!section.items?.length && empty()}</section>;
     }
     return <section className="section page-section">{heading("LOKASI", data.mapTitle, data.mapDescription)}<div className="map-frame">{data.mapEmbed ? <iframe title="Peta Kampung" src={data.mapEmbed} loading="lazy" /> : <div className="map-empty"><Map size={40} /><p>Alamat peta belum diatur oleh admin.</p></div>}</div>{data.mapLink && <a className="primary-btn map-link" href={data.mapLink} target="_blank" rel="noreferrer">Buka petunjuk arah <ExternalLink size={16} /></a>}<h3 className="facility-title">Fasilitas Kampung</h3><div className="facility-grid">{(data.facilities || []).map((f, i) => <div className="facility" key={i}><MapPin /><b>{f.name}</b><p>{f.description}</p></div>)}</div></section>;
   }
@@ -352,7 +377,7 @@ function App() {
 
           {adminSection === "home" && <div className="admin-form-card">
             <h3>Atur halaman beranda</h3>
-            <label className="admin-field">Jumlah penduduk<input type="number" min="0" value={data.population || ""} onChange={e => update("population", e.target.value)} placeholder="Isi jumlah penduduk" /></label>
+            <label className="admin-field">Jumlah penduduk (ditampilkan di Informasi Kampung)<input type="number" min="0" value={data.population || ""} onChange={e => update("population", e.target.value)} placeholder="Isi jumlah penduduk" /></label><p className="admin-hint">Angka ini akan tampil pada bagian Informasi Kampung di halaman utama. Setelah mengubahnya, tekan Simpan Perubahan.</p>
             <h3>Foto slider sampul (maksimal 5 foto)</h3>
             <p className="admin-hint">Masukkan URL gambar langsung. Foto akan bergeser otomatis dan bisa diklik untuk diperbesar.</p>
             {[0,1,2,3,4].map(i => <div className="slider-admin-field" key={i}><label className="admin-field">Foto {i + 1} — URL gambar<input type="url" value={(data.heroImages || [])[i] || ""} placeholder="https://.../foto.jpg" onChange={e => update("heroImages", Array.from({length:5}, (_, n) => n === i ? e.target.value.trim() : ((data.heroImages || [])[n] || "")))} /></label><label className="upload-btn"><Upload size={15} />{uploading ? "Mengunggah..." : "Upload dari HP"}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={uploading} onChange={e => uploadSliderImage(e, i)} /></label>{(data.heroImages || [])[i] && <img className="slider-admin-preview" src={data.heroImages[i]} alt={`Preview foto ${i + 1}`} />}</div>)}
@@ -432,6 +457,12 @@ function App() {
       <div><b>{data.footerInfoTitle}</b><p>{data.address || "Karang Mangu, Indonesia"}</p><button onClick={() => go("map")}>Lokasi kampung</button><button onClick={() => setPage("admin")}>Login admin</button></div>
     </div><div className="copyright">© {new Date().getFullYear()} {data.villageName}. {data.footerText}</div></footer>
     {lightbox && <div className="lightbox" onClick={() => setLightbox("")}><button className="lightbox-close" onClick={() => setLightbox("")}>×</button><img src={lightbox} alt="Foto sampul diperbesar" onClick={e => e.stopPropagation()} /></div>}
+    {photoViewer && photoViewer.photos[photoViewer.index] && <div className="photo-viewer" role="dialog" aria-modal="true" aria-label="Galeri foto" onClick={() => setPhotoViewer(null)} onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }} onTouchEnd={e => { if (touchStartX.current == null) return; const dx = e.changedTouches[0].clientX - touchStartX.current; if (Math.abs(dx) > 45) movePhoto(dx < 0 ? 1 : -1); touchStartX.current = null; }}>
+      <button className="photo-viewer-close" onClick={() => setPhotoViewer(null)} aria-label="Tutup">×</button>
+      {photoViewer.photos.length > 1 && <button className="photo-viewer-arrow left" onClick={e => { e.stopPropagation(); movePhoto(-1); }} aria-label="Foto sebelumnya">‹</button>}
+      <div className="photo-viewer-content" onClick={e => e.stopPropagation()}><img src={photoViewer.photos[photoViewer.index].url} alt={photoViewer.photos[photoViewer.index].title || "Foto kampung"} /><div className="photo-viewer-caption"><b>{photoViewer.photos[photoViewer.index].title || "Dokumentasi kampung"}</b><span>{photoViewer.index + 1} / {photoViewer.photos.length}</span></div></div>
+      {photoViewer.photos.length > 1 && <button className="photo-viewer-arrow right" onClick={e => { e.stopPropagation(); movePhoto(1); }} aria-label="Foto berikutnya">›</button>}
+    </div>}
     {notice && <div className="toast">{notice}<button onClick={() => setNotice("")}><X size={15} /></button></div>}
   </div>;
 }
