@@ -1,37 +1,12 @@
 {
-  "villageName": " Karang-Mangu",
-  "brandSubtitle": "",
+  "villageName": "Kampung Karang Mangu",
   "tagline": "Bersama Membangun Kampung, Menjaga Kebersamaan.",
-  "logoImage": "",
-  "heroImage": "https://i.ibb.co.com/k2D6tXNG/1797533632633.jpg",
-  "heroEyebrow": "WEBSITE RESMI KAMPUNG",
-  "heroButton": "Kenali Kampung",
-  "welcomeEyebrow": "SAMBUTAN",
-  "welcomeTitle": "Salam hangat dari Kampung Karang Mangu",
+  "heroImage": "",
   "welcome": "Selamat datang di website Kampung Karang Mangu. Website ini menjadi pusat informasi, dokumentasi kegiatan, dan transparansi untuk seluruh masyarakat.",
-  "historyTitle": "Sejarah Kampung",
   "history": "Tambahkan sejarah singkat Kampung Karang Mangu melalui dashboard admin.",
-  "mottoTitle": "Guyub Rukun",
-  "mottoSubtitle": "Untuk Karang Mangu",
-  "exploreEyebrow": "JELAJAHI",
-  "exploreTitle": "Informasi Kampung",
-  "newsEyebrow": "KABAR TERBARU",
-  "newsTitle": "Pengumuman & Kegiatan",
-  "galleryTitle": "Galeri Kampung",
-  "galleryDescription": "Foto dan video kegiatan masyarakat Kampung Karang Mangu.",
-  "footballTitle": "Sepak Bola",
-  "volleyballTitle": "Bola Voli",
-  "halalTitle": "Halal Bihalal",
-  "financeTitle": "Laporan Keuangan Tahunan",
-  "financeDescription": "Ringkasan pemasukan dan pengeluaran kampung.",
-  "mapTitle": "Peta Kampung Karang Mangu",
-  "mapDescription": "Temukan lokasi kampung dan fasilitas umum.",
-  "address": "MVVQ+79V, Jl. Karangmangu, Karangmanggu, Cibalung, Cimanggu, Cilacap Regency, Central Java 53256",
+  "address": "Karang Mangu, Indonesia",
   "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=108.0%2C-8.0%2C109.0%2C-7.0&layer=mapnik",
-  "mapLink": "https://maps.app.goo.gl/A7WDH3mAnyKWKDbz9?g_st=ac",
-  "footerNavTitle": "Navigasi",
-  "footerInfoTitle": "Informasi",
-  "footerText": "Dibuat untuk masyarakat.",
+  "mapLink": "https://www.openstreetmap.org/",
   "announcements": [
     {
       "title": "Selamat Datang",
@@ -39,15 +14,7 @@
       "body": "Website Kampung Karang Mangu mulai dibangun. Informasi kegiatan akan diperbarui di sini."
     }
   ],
-  "gallery": [
-    {
-      "type": "image",
-      "title": "468491",
-      "date": "2026-12-17",
-      "description": "",
-      "url": "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/uploads/1797533819980-gallery-468491.jpg"
-    }
-  ],
+  "gallery": [],
   "football": {
     "description": "Dokumentasi dan informasi kegiatan sepak bola Kampung Karang Mangu.",
     "items": []
@@ -59,15 +26,6 @@
   "halalbihalal": {
     "description": "Dokumentasi kegiatan halal bihalal warga Kampung Karang Mangu.",
     "items": []
-  },
-  "finance": {
-    "years": [
-      {
-        "year": 2026,
-        "transactions": []
-      }
-    ],
-    "note": "Laporan keuangan ditampilkan sebagai informasi transparansi. Pastikan data diperiksa sebelum dipublikasikan."
   },
   "facilities": [
     {
@@ -82,5 +40,13 @@
       "name": "Lapangan Voli",
       "description": "Tambahkan alamat atau titik lokasi."
     }
-  ]
+  ],
+  "heroImages": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "population": ""
 }
