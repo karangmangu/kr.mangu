@@ -43,7 +43,22 @@
       "body": "Website Kampung Karang Mangu mulai dibangun. Informasi kegiatan akan diperbarui di sini."
     }
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "type": "image",
+      "title": "468513",
+      "date": "2026-12-17",
+      "description": "",
+      "url": "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/public/uploads/1797539434908-gallery-468513.jpg"
+    },
+    {
+      "type": "image",
+      "title": "468491",
+      "date": "2026-12-17",
+      "description": "",
+      "url": "https://raw.githubusercontent.com/karangmangu/kr.mangu/main/public/uploads/1797539442355-gallery-468491.jpg"
+    }
+  ],
   "football": {
     "description": "Dokumentasi dan informasi kegiatan olahraga Kampung Karang Mangu.",
     "items": []
