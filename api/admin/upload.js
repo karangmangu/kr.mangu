@@ -32,7 +32,9 @@ export default async function handler(req, res) {
     });
     const result = await response.json().catch(()=>({}));
     if (!response.ok) throw new Error(result.message || `GitHub API error ${response.status}`);
-    const publicUrl = rawUrl(filePath.replace(/^public\//,""));
+    // Raw GitHub URL must include the real repository path, including "public/".
+    // The previous code removed "public/", creating a URL that returned 404.
+    const publicUrl = rawUrl(filePath);
     return send(res, 200, {ok:true,url:publicUrl,path:filePath});
   } catch (error) {
     return send(res, 502, {error:"Upload gagal.",detail:error.message});
