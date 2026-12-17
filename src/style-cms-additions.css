@@ -157,3 +157,20 @@
   .population-card strong{font-size:19px}
   .slide-arrow.prev{left:8px}.slide-arrow.next{right:8px}
 }
+
+/* Galeri foto: buka layar penuh dan geser seperti penampil foto sosial media */
+.gallery-photo-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;overflow:hidden}
+.gallery-photo-button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.gallery-photo-button:hover img{transform:scale(1.035)}
+.photo-viewer{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:56px 72px 28px;touch-action:pan-y}
+.photo-viewer-content{max-width:min(1180px,88vw);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.photo-viewer-content img{display:block;max-width:100%;max-height:calc(90vh - 52px);width:auto;height:auto;object-fit:contain;border-radius:5px}
+.photo-viewer-caption{width:100%;display:flex;justify-content:space-between;gap:15px;color:#fff;font-size:13px}
+.photo-viewer-close{position:absolute;right:20px;top:16px;width:46px;height:46px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.photo-viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:#ffffff24;color:#fff;font-size:38px;line-height:1;cursor:pointer}
+.photo-viewer-arrow.left{left:18px}.photo-viewer-arrow.right{right:18px}
+.village-population-info{display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;margin:0 0 22px;padding:16px 22px;border:1px solid #e1e9e1;border-radius:14px;background:#fff;color:#23613e;box-shadow:0 8px 24px #173d2010}
+.village-population-info>div{display:grid;grid-template-columns:auto auto;column-gap:9px;align-items:baseline}
+.village-population-info small{grid-column:1/-1;font-size:10px;letter-spacing:1px;font-weight:800;color:#718174}
+.village-population-info strong{font-size:25px;line-height:1.2;color:#205b39}.village-population-info span{font-size:12px;color:#6b7c70}
+@media(max-width:600px){.photo-viewer{padding:58px 12px 24px}.photo-viewer-content{max-width:100%;width:100%}.photo-viewer-content img{max-width:100%;max-height:78vh}.photo-viewer-arrow{width:38px;height:38px;font-size:30px;background:#0007}.photo-viewer-arrow.left{left:8px}.photo-viewer-arrow.right{right:8px}.photo-viewer-close{right:12px;top:10px}.village-population-info{padding:13px 16px;margin-bottom:18px}}
